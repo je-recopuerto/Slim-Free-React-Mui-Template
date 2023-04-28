@@ -17,7 +17,12 @@ function PageNotFound() {
 			minHeight="100vh"
 			color="text.tertiary"
 		>
-			<Typography variant="h1" fontSize={150} borderBottom={1}>
+			<Typography
+				variant="h1"
+				fontSize={150}
+				borderBottom={1}
+				sx={{ textDecoration: 'dotted underline' }}
+			>
 				404
 			</Typography>
 			{/* <Typography variant="h2" color="inherit">
