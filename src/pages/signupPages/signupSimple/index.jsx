@@ -36,13 +36,14 @@ function SignupPage() {
 					md: '50%',
 					lg: '30%',
 				},
-				border: 0,
 			}}
 		>
-			<Stack direction="column" spacing={5}>
+			<Stack direction="column" spacing={3}>
 				<Box component="img" src={logo} width="80%" mx="auto" alt="slim logo" />
 				<div>
-					<Typography variant="h2">Get Started!</Typography>
+					<Typography variant="h1" fontWeight="light">
+						Get Started!
+					</Typography>
 					<Typography variant="body2" color="textSecondary">
 						It&#39;s free to signup and only takes a minute.
 					</Typography>
@@ -51,7 +52,7 @@ function SignupPage() {
 				<LoginForm />
 				<Typography>
 					Already have an account?{' '}
-					<Link to="/login" component={RouterLink}>
+					<Link to="/pages/login" component={RouterLink}>
 						Sign In
 					</Link>
 				</Typography>
@@ -71,7 +72,7 @@ function LoginForm() {
 		setTimeout(() => {
 			setIsLoading(false);
 			navigate('/');
-		}, 3000);
+		}, 1000);
 	};
 	return (
 		<form onSubmit={handleSubmit}>
@@ -79,11 +80,13 @@ function LoginForm() {
 				color="primary"
 				autoFocus
 				name="nickname"
-				label="User"
+				label="Name"
 				margin="normal"
 				variant="outlined"
 				fullWidth
 			/>
+			<TextField color="primary" name="nickname" label="Last Name" margin="normal" variant="outlined" fullWidth />
+			<TextField color="primary" name="Email" label="Email" margin="normal" variant="outlined" fullWidth />
 			<TextField
 				color="primary"
 				name="password"
@@ -98,6 +101,15 @@ function LoginForm() {
 				sx={{
 					mt: 2,
 					textTransform: 'uppercase',
+					color: 'primary.contrastText',
+					' &:not(:disabled)': {
+						background: (theme) =>
+							`linear-gradient(90deg, ${theme.palette.primary.main} 0%, ${theme.palette.tertiary.main} 100%)`,
+					},
+					'&:hover': {
+						background: (theme) =>
+							`linear-gradient(90deg, ${theme.palette.primary.dark} 0%, ${theme.palette.tertiary.dark} 100%)`,
+					},
 				}}
 				type="submit"
 				variant="contained"
